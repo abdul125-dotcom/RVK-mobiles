@@ -1,0 +1,166 @@
+/* RVK MOBILES - Cyberpunk Hacker Edition Stylesheet */
+
+:root {
+  --terminal-green: #00ff41;
+  --alert-crimson: #ff003c;
+  --bg-dark: #05070a;
+  --surface-dark: #111317;
+  --hud-border: rgba(0, 255, 65, 0.2);
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: #e2e2e8;
+  font-family: 'JetBrains Mono', monospace;
+  overflow-x: hidden;
+}
+
+/* Global Animated Scanline */
+.scanline {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 10px;
+  background: linear-gradient(to bottom, rgba(0, 255, 65, 0), rgba(0, 255, 65, 0.4), rgba(0, 255, 65, 0));
+  opacity: 0.15;
+  animation: scan 5s linear infinite;
+  pointer-events: none;
+  z-index: 60;
+}
+
+@keyframes scan {
+  0% { top: -10%; }
+  100% { top: 110%; }
+}
+
+/* Background Tech Grid Pattern */
+.tech-grid {
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, rgba(0, 255, 65, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 255, 65, 0.04) 1px, transparent 1px);
+}
+
+/* Glassmorphic Cyber HUD Card */
+.hud-card {
+  background: rgba(17, 19, 23, 0.85);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--hud-border);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hud-card:hover {
+  border-color: #00ff41;
+  box-shadow: 0 0 16px rgba(0, 255, 65, 0.25);
+}
+
+.hud-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: #00ff41;
+  opacity: 0.7;
+}
+
+.hud-card-crimson {
+  border-color: rgba(255, 0, 60, 0.35);
+}
+
+.hud-card-crimson:hover {
+  border-color: #ff003c;
+  box-shadow: 0 0 18px rgba(255, 0, 60, 0.35);
+}
+
+.hud-card-crimson::before {
+  background: #ff003c;
+}
+
+/* Status Pulse Animation */
+.status-pulse {
+  animation: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.9); }
+}
+
+/* Radar Sweep Animation */
+.radar-sweep {
+  border-radius: 50%;
+  border: 2px dashed rgba(0, 255, 65, 0.6);
+  position: relative;
+  animation: spin-radar 12s linear infinite;
+}
+
+@keyframes spin-radar {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Glitch Hover Animation */
+.glitch-hover:hover {
+  animation: glitch-anim 0.25s cubic-bezier(.25, .46, .45, .94) both infinite;
+  border-color: #ff003c;
+  box-shadow: 0 0 15px rgba(255, 0, 60, 0.5);
+}
+
+@keyframes glitch-anim {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(-2px, -2px); }
+  60% { transform: translate(2px, 2px); }
+  80% { transform: translate(2px, -2px); }
+  100% { transform: translate(0); }
+}
+
+/* Terminal Input Box */
+.terminal-input {
+  background: rgba(9, 11, 14, 0.9);
+  border: 1px solid rgba(0, 255, 65, 0.3);
+  color: #e2e2e8;
+  font-family: 'JetBrains Mono', monospace;
+  transition: all 0.2s ease;
+}
+
+.terminal-input:focus {
+  outline: none;
+  border-color: #00ff41;
+  box-shadow: 0 0 10px rgba(0, 255, 65, 0.3);
+  background: rgba(17, 19, 23, 0.98);
+}
+
+/* Scrollbar Customization */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #07080a;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 255, 65, 0.3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 255, 65, 0.7);
+}
+
+/* Active Nav Highlights */
+.nav-tab-active {
+  color: #00ff41 !important;
+  text-shadow: 0 0 10px rgba(0, 255, 65, 0.6);
+  border-bottom: 2px solid #00ff41;
+}
+
+.mobile-tab-active {
+  color: #00ff41 !important;
+  filter: drop-shadow(0 0 8px rgba(0, 255, 65, 0.8));
+  transform: scale(1.08);
+}

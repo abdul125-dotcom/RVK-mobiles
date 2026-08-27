@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>RVK MOBILES - Premium Display Replacement & Accessories Hub (Trichy)</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  
+  <!-- Fonts & Material Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css"/>
+
+  <!-- Tailwind Theme Configuration -->
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "background": "#05070a",
+            "surface": "#111317",
+            "surface-container": "#181b20",
+            "surface-variant": "#26292e",
+            "on-surface": "#e2e2e8",
+            "on-surface-variant": "#b9ccb2",
+            "primary-container": "#00ff41",
+            "on-primary-container": "#002203",
+            "alert-crimson": "#ff003c",
+            "secondary-container": "#ff525c",
+            "secondary-fixed": "#ffdad8",
+            "tertiary-container": "#ffd5ae",
+            "tertiary-fixed": "#ffdcbd",
+            "outline": "#84967e",
+            "outline-variant": "#3b4b37"
+          },
+          fontFamily: {
+            "label-tech": ["JetBrains Mono", "monospace"],
+            "body-md": ["JetBrains Mono", "monospace"],
+            "label-status": ["JetBrains Mono", "monospace"]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="relative min-h-screen tech-grid overflow-x-hidden font-body-md text-on-surface pb-[90px] md:pb-12 pt-[74px]">
+
+  <!-- Global Animated Scanline -->
+  <div class="scanline"></div>
+
+  <!-- ==================================================== -->
+  <!-- 1. TOP APP BAR (5 CORE TABS: HOME, PRODUCTS, CONTACT, CONTROL, ALERTS) -->
+  <!-- ==================================================== -->
+  <header class="fixed top-0 w-full z-50 bg-surface/85 backdrop-blur-xl border-b border-outline-variant/30 shadow-[0_0_15px_rgba(0,255,65,0.12)] flex justify-between items-center px-4 md:px-8 h-16 transition-all duration-300">
+    <!-- Brand Title -->
+    <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('home')">
+      <div class="w-9 h-9 rounded bg-primary-container/10 border border-primary-container flex items-center justify-center shadow-[0_0_8px_rgba(0,255,65,0.4)]">
+        <span class="material-symbols-outlined text-primary-container text-xl">terminal</span>
+      </div>
+      <div>
+        <h1 class="font-bold text-base md:text-xl text-primary-container drop-shadow-[0_0_8px_rgba(0,255,65,0.5)] tracking-wider">
+          RVK MOBILES
+        </h1>
+        <div class="text-[9px] text-outline font-label-status tracking-widest -mt-0.5">TRICHY // DOORSTEP 20KM</div>
+      </div>
+    </div>
+
+    <!-- 5 Core Desktop Navigation Links -->
+    <nav class="hidden lg:flex items-center gap-6">
+      <button data-tab="home" class="desktop-nav-link nav-tab-active font-label-tech text-xs uppercase flex items-center gap-1.5 transition-all py-1">
+        <span class="material-symbols-outlined text-base">home</span>
+        <span>HOME</span>
+      </button>
+
+      <button data-tab="products" class="desktop-nav-link text-on-surface-variant/60 font-label-tech text-xs uppercase flex items-center gap-1.5 hover:text-primary-container transition-all py-1">
+        <span class="material-symbols-outlined text-base">shopping_bag</span>
+        <span>PRODUCTS</span>
+      </button>
+
+      <button data-tab="contact" class="desktop-nav-link text-on-surface-variant/60 font-label-tech text-xs uppercase flex items-center gap-1.5 hover:text-primary-container transition-all py-1">
+        <span class="material-symbols-outlined text-base">support_agent</span>
+        <span>CONTACT & BOOK</span>
+      </button>
+
+      <button data-tab="control" class="desktop-nav-link text-on-surface-variant/60 font-label-tech text-xs uppercase flex items-center gap-1.5 hover:text-primary-container transition-all py-1">
+        <span class="material-symbols-outlined text-base">settings_input_component</span>
+        <span>OPS CENTER</span>
+      </button>
+
+      <button data-tab="alerts" class="desktop-nav-link text-on-surface-variant/60 font-label-tech text-xs uppercase flex items-center gap-1.5 hover:text-primary-container transition-all py-1 relative">
+        <span class="material-symbols-outlined text-base">notifications_active</span>
+        <span>ALERTS</span>
+        <span class="alert-dot absolute -top-1 -right-2 w-2 h-2 bg-alert-crimson rounded-full status-pulse"></span>
+      </button>
+    </nav>
+
+    <!-- Live Status Indicator -->
+    <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2 px-3 py-1 rounded-full bg-primary-container/10 border border-primary-container/30">
+        <span class="w-2 h-2 rounded-full bg-primary-container status-pulse"></span>
+        <span class="text-[10px] font-label-status text-primary-container font-bold uppercase tracking-wider">TRICHY ONLINE // 20KM RADIUS</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================================================== -->
+  <!-- MAIN APPLICATION CONTAINER (SPA VIEWS)               -->
+  <!-- ==================================================== -->
+  <main class="max-w-[1440px] mx-auto px-4 md:px-8 py-6 relative">
+
+    <!-- ================================================== -->
+    <!-- 2. HOME VIEW (Hero, Radars, Highlights & Repair)   -->
+    <!-- ================================================== -->
+    <section id="view-home" class="flex flex-col gap-10">
+      
+      <!-- Hero Section -->
+      <div class="text-center flex flex-col items-center gap-5 pt-6 md:pt-10">
+        <div class="font-label-tech text-xs text-primary-container bg-primary-container/10 px-4 py-1.5 rounded-full border border-primary-container/30 uppercase tracking-widest flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-primary-container status-pulse"></span>
+          Guaranteed Doorstep Display Replacement within 20 KM in Trichy
+        </div>
+
+        <h2 class="text-3xl md:text-5xl lg:text-6xl font-bold uppercase tracking-tight max-w-4xl leading-tight">
+          PREMIUM DISPLAY <span class="text-primary-container drop-shadow-[0_0_12px_rgba(0,255,65,0.5)]">REPLACEMENT</span>
+        </h2>
+
+        <p class="text-on-surface-variant max-w-2xl text-sm md:text-base leading-relaxed">
+          Broken screen? We come directly to your home, college, or workplace across Tiruchirappalli. Precision diagnostics, original OLED displays, and on-the-spot 45-minute repair service.
+        </p>
+
+        <!-- 3 CTA Action Buttons -->
+        <div class="flex flex-wrap gap-4 justify-center mt-2">
+          <button onclick="switchTab('products')" class="px-6 py-3.5 bg-primary-container text-on-primary-container font-label-tech text-xs font-bold uppercase tracking-wider rounded hover:shadow-[0_0_20px_rgba(0,255,65,0.6)] transition-all flex items-center gap-2">
+            <span class="material-symbols-outlined text-sm">shopping_bag</span>
+            VIEW STORE GEAR
+          </button>
+
+          <button onclick="switchTab('contact')" class="px-6 py-3.5 bg-alert-crimson text-white font-label-tech text-xs font-bold uppercase tracking-wider rounded hover:shadow-[0_0_20px_rgba(255,0,60,0.6)] transition-all flex items-center gap-2">
+            <span class="material-symbols-outlined text-sm">build</span>
+            BOOK DOORSTEP REPAIR
+          </button>
+
+          <button onclick="switchTab('contact')" class="px-6 py-3.5 border border-primary-container text-primary-container font-label-tech text-xs uppercase hover:bg-primary-container/10 transition-all flex items-center gap-2 font-bold">
+            <span class="material-symbols-outlined text-sm">support_agent</span>
+            CONTACT DISPATCH
+          </button>
+        </div>
+      </div>
+
+      <!-- Animated 20 KM Radius Radar Card -->
+      <div class="hud-card p-6 md:p-8 rounded-xl max-w-4xl mx-auto w-full group">
+        <div class="flex justify-between items-center mb-6">
+          <div class="font-label-tech text-xs text-primary-container flex items-center gap-2">
+            <span class="material-symbols-outlined text-base">radar</span>
+            SYS_RADAR // 20_KM_TRICHY_DOORSTEP_ZONE
+          </div>
+          <div class="text-[10px] font-label-status text-outline">HUB: CANTONMENT TRICHY</div>
+        </div>
+
+        <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+          <!-- Animated Radar Widget -->
+          <div class="flex items-center justify-center w-28 h-28 rounded-full border-2 border-primary-container border-dashed radar-sweep relative flex-shrink-0">
+            <span class="material-symbols-outlined text-primary-container text-3xl">sensors</span>
+          </div>
+
+          <div class="flex-1 text-left w-full">
+            <div class="font-label-tech text-xs text-on-surface-variant mb-1">OPERATIONAL COVERAGE</div>
+            <div class="text-2xl md:text-3xl font-bold text-on-surface flex items-center gap-2">
+              20 KM SERVICE RADIUS
+              <span class="text-xs px-2 py-0.5 rounded bg-primary-container/20 text-primary-container border border-primary-container/40">ONLINE</span>
+            </div>
+            
+            <p class="text-xs text-on-surface-variant mt-2 mb-3">
+              Doorstep mobile vans active for Thillai Nagar, KK Nagar, Srirangam, Cantonment, Airport, NIT Trichy (Thuvakudi), Samayapuram, and BHEL sectors.
+            </p>
+
+            <div class="h-1.5 w-full bg-surface-variant rounded-full overflow-hidden">
+              <div class="h-full bg-primary-container w-4/5 shadow-[0_0_10px_#00ff41]"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Status Indicators -->
+        <div class="flex flex-wrap justify-between gap-4 mt-8 pt-6 border-t border-outline-variant/30 text-xs text-on-surface-variant font-label-tech">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary-container text-sm">check_circle</span>
+            <span>SERVICE: <strong class="text-on-surface">ACTIVE</strong></span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary-container text-sm">local_shipping</span>
+            <span>DOORSTEP TRAVEL: <strong class="text-on-surface">&lt; 20 KM AVAILABLE</strong></span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary-container text-sm">verified</span>
+            <span>TRICHY HUB: <strong class="text-on-surface">ONLINE</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Display Repair Configurator Matrix -->
+      <div class="border-t border-outline-variant/30 pt-8">
+        <div class="text-center mb-8">
+          <div class="font-label-tech text-xs text-primary-container mb-1">CONFIGURATOR ENGINE</div>
+          <h3 class="text-2xl md:text-3xl font-bold uppercase">Calculate Repair Cost & Doorstep Fee</h3>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          
+          <!-- Left: Configurator Steps (8 Cols) -->
+          <div class="lg:col-span-8 flex flex-col gap-6">
+            
+            <!-- Step 1: Brands -->
+            <div class="hud-card p-5 rounded-lg">
+              <h4 class="text-xs font-bold font-label-tech text-primary-container mb-3 flex items-center gap-2">
+                <span class="w-4 h-4 rounded-full bg-primary-container/20 border border-primary-container text-[10px] flex items-center justify-center">1</span>
+                SELECT BRAND
+              </h4>
+              <div id="repair-brands-container" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+            </div>
+
+            <!-- Step 2: Models -->
+            <div class="hud-card p-5 rounded-lg">
+              <h4 class="text-xs font-bold font-label-tech text-primary-container mb-3 flex items-center gap-2">
+                <span class="w-4 h-4 rounded-full bg-primary-container/20 border border-primary-container text-[10px] flex items-center justify-center">2</span>
+                SELECT MODEL
+              </h4>
+              <div id="repair-models-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+            </div>
+
+            <!-- Step 3: Screen Grade -->
+            <div class="hud-card p-5 rounded-lg">
+              <h4 class="text-xs font-bold font-label-tech text-primary-container mb-3 flex items-center gap-2">
+                <span class="w-4 h-4 rounded-full bg-primary-container/20 border border-primary-container text-[10px] flex items-center justify-center">3</span>
+                SELECT SCREEN QUALITY GRADE
+              </h4>
+              <div id="repair-grades-container" class="flex flex-col gap-3"></div>
+            </div>
+
+            <!-- Step 4: Doorstep Location & 20 KM Travel Calculation -->
+            <div class="hud-card p-5 rounded-lg">
+              <h4 class="text-xs font-bold font-label-tech text-primary-container mb-3 flex items-center gap-2">
+                <span class="w-4 h-4 rounded-full bg-primary-container/20 border border-primary-container text-[10px] flex items-center justify-center">4</span>
+                DOORSTEP LOCATION & 20 KM TRAVEL LOGIC
+              </h4>
+
+              <div class="mb-3">
+                <label class="block text-[11px] text-on-surface-variant font-label-tech mb-2">Trichy Popular Hub Locations:</label>
+                <div id="popular-locations-container" class="flex flex-wrap gap-2"></div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-3">
+                <div class="md:col-span-2">
+                  <label class="block text-[11px] text-outline font-label-tech mb-1">Doorstep Address</label>
+                  <input id="service-address-input" type="text" value="Thillai Nagar, Trichy" class="terminal-input w-full p-2 rounded text-xs"/>
+                </div>
+                <div>
+                  <label class="block text-[11px] text-outline font-label-tech mb-1">Distance from Hub (KM)</label>
+                  <input id="service-distance-input" type="number" min="0" max="40" step="0.5" value="3.5" oninput="onDistanceInput(this.value)" class="terminal-input w-full p-2 rounded text-xs"/>
+                </div>
+              </div>
+
+              <!-- Distance Slider -->
+              <input type="range" min="0" max="30" step="0.5" value="3.5" oninput="document.getElementById('service-distance-input').value = this.value; onDistanceInput(this.value);" class="w-full accent-primary-container"/>
+
+              <div id="radius-warning-msg" class="hidden mt-3 p-3 rounded bg-alert-crimson/20 border border-alert-crimson text-alert-crimson text-xs flex items-center gap-2">
+                <span class="material-symbols-outlined text-base">error</span>
+                <span>Distance exceeds 20 KM service radius! Please contact Krishna at 8610903892 for custom dispatch.</span>
+              </div>
+            </div>
+
+            <!-- Step 5: Contact Details -->
+            <div class="hud-card p-5 rounded-lg">
+              <h4 class="text-xs font-bold font-label-tech text-primary-container mb-3 flex items-center gap-2">
+                <span class="w-4 h-4 rounded-full bg-primary-container/20 border border-primary-container text-[10px] flex items-center justify-center">5</span>
+                CLIENT CONTACT DETAILS
+              </h4>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] text-outline font-label-tech mb-1">Your Full Name</label>
+                  <input id="cust-name" type="text" placeholder="e.g. S. Vignesh" class="terminal-input w-full p-2 rounded text-xs"/>
+                </div>
+                <div>
+                  <label class="block text-[11px] text-outline font-label-tech mb-1">Phone Number</label>
+                  <input id="cust-phone" type="tel" placeholder="+91 98421 XXXXX" class="terminal-input w-full p-2 rounded text-xs"/>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right: Live Quote HUD (4 Cols Sticky) -->
+          <div class="lg:col-span-4">
+            <div class="hud-card p-6 rounded-lg sticky top-24 flex flex-col gap-4">
+              <div class="border-b border-outline-variant/30 pb-3 flex justify-between items-center">
+                <span class="font-label-tech text-xs text-primary-container font-bold">REPAIR_QUOTE // HUD</span>
+                <span class="w-2 h-2 rounded-full bg-primary-container status-pulse"></span>
+              </div>
+
+              <div class="flex flex-col gap-2.5 text-xs font-label-tech">
+                <div>
+                  <span class="text-outline text-[10px] block">SELECTED DEVICE</span>
+                  <span id="quote-device-name" class="font-bold text-on-surface text-sm">iPhone 15 Pro</span>
+                </div>
+
+                <div>
+                  <span class="text-outline text-[10px] block">SCREEN GRADE</span>
+                  <span id="quote-grade-name" class="font-bold text-primary-container text-xs">OEM 120Hz OLED</span>
+                </div>
+
+                <div class="border-t border-outline-variant/20 pt-2 flex justify-between items-center">
+                  <span class="text-on-surface-variant">Parts & Labor:</span>
+                  <span id="quote-parts-price" class="font-bold text-on-surface">₹14,999</span>
+                </div>
+
+                <div class="flex justify-between items-center">
+                  <span class="text-on-surface-variant">Doorstep Travel:</span>
+                  <span id="quote-travel-fee" class="font-bold text-primary-container">FREE (Within 5 KM)</span>
+                </div>
+
+                <div id="quote-discount-row" class="hidden flex justify-between items-center text-alert-crimson">
+                  <span>20% OLED Discount:</span>
+                  <span id="quote-discount-amount" class="font-bold">-₹0</span>
+                </div>
+
+                <div class="border-t border-outline-variant/30 pt-3 flex justify-between items-baseline">
+                  <span class="font-bold text-sm text-on-surface">Total:</span>
+                  <span id="quote-final-total" class="text-2xl font-bold text-primary-container">₹14,999</span>
+                </div>
+              </div>
+
+              <button id="btn-doorstep-book" onclick="handleDoorstepBooking(event)" class="w-full py-3.5 bg-primary-container text-on-primary-container font-label-tech font-bold uppercase rounded hover:shadow-[0_0_20px_rgba(0,255,65,0.6)] transition-all flex items-center justify-center gap-2 text-xs mt-2">
+                <span class="material-symbols-outlined text-base">check_circle</span>
+                CONFIRM DOORSTEP BOOKING
+              </button>
+
+              <div class="text-[9px] text-outline text-center">
+                ZERO ADVANCE &bull; PAY ON COMPLETION
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================== -->
+    <!-- 3. PRODUCTS & ACCESSORIES STORE (Direct WhatsApp)  -->
+    <!-- ================================================== -->
+    <section id="view-products" class="hidden flex flex-col gap-8">
+      
+      <!-- Section Header -->
+      <div class="border-b border-outline-variant/30 pb-4 flex flex-col md:flex-row justify-between items-start md:items-end gap-3">
+        <div>
+          <div class="font-label-tech text-xs text-primary-container flex items-center gap-2 mb-1">
+            <span class="material-symbols-outlined text-sm">shopping_bag</span>
+            HARDWARE_STORE // SMART_ACCESSORIES_&_SPARES
+          </div>
+          <h2 class="text-2xl md:text-4xl font-bold uppercase">Products & Accessories</h2>
+        </div>
+        <div class="text-xs text-outline font-label-tech">100% GENUINE &bull; DIRECT WHATSAPP ORDER DISPATCH</div>
+      </div>
+
+      <!-- Products Grid (6 High Quality Cyber HUD Cards) -->
+      <div id="products-grid-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Dynamically populated -->
+      </div>
+    </section>
+
+    <!-- ================================================== -->
+    <!-- 4. CONTACT & DOORSTEP SERVICE VIEW (DEDICATED PAGE) -->
+    <!-- ================================================== -->
+    <section id="view-contact" class="hidden flex flex-col gap-8">
+      
+      <!-- Section Header -->
+      <div class="border-b border-outline-variant/30 pb-4 flex justify-between items-end">
+        <div>
+          <div class="font-label-tech text-xs text-primary-container flex items-center gap-2 mb-1">
+            <span class="material-symbols-outlined text-sm">support_agent</span>
+            DIRECT_DISPATCH_HOTLINE // TRICHY_HUB
+          </div>
+          <h2 class="text-2xl md:text-4xl font-bold uppercase">Contact & Doorstep Booking</h2>
+        </div>
+      </div>
+
+      <!-- Prominent Tamil & English Notice Banner -->
+      <div class="hud-card p-6 rounded-xl border-primary-container shadow-[0_0_20px_rgba(0,255,65,0.25)] relative">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-full bg-primary-container/20 border border-primary-container flex items-center justify-center flex-shrink-0 text-primary-container">
+            <span class="material-symbols-outlined text-2xl">local_shipping</span>
+          </div>
+          <div>
+            <span class="font-label-status text-[10px] px-2 py-0.5 rounded bg-primary-container/20 text-primary-container border border-primary-container/40 font-bold uppercase">
+              GUARANTEED DOORSTEP SERVICE
+            </span>
+            <h3 class="text-base md:text-lg font-bold text-on-surface mt-2 leading-relaxed">
+              உடைந்த அல்லது சேதமடைந்த உங்கள் போன் டிஸ்ப்ளேவை 20 KM Radius-க்குள் உங்கள் இடத்திற்கே வந்து மாற்றித் தருகிறோம்!
+            </h3>
+            <p class="text-xs text-on-surface-variant mt-1">
+              (Doorstep Mobile Display Replacement Service across Trichy &bull; Contact Person: <strong class="text-primary-container">KRISHNA</strong>)
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 Major Direct Action Contact Cards (Call & WhatsApp) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        <!-- Call Card (Direct Tel to 8610903892) -->
+        <div class="hud-card p-6 rounded-xl flex flex-col justify-between group">
+          <div>
+            <div class="flex justify-between items-center mb-3">
+              <span class="font-label-status text-[10px] px-2 py-0.5 rounded bg-primary-container/10 border border-primary-container/30 text-primary-container font-bold">
+                DIRECT CALL HOTLINE
+              </span>
+              <span class="material-symbols-outlined text-primary-container text-2xl">call</span>
+            </div>
+            <div class="text-xs text-outline font-label-tech">CONTACT PERSON</div>
+            <h4 class="text-2xl font-bold text-on-surface mb-1">KRISHNA</h4>
+            <div class="text-lg font-bold text-primary-container font-label-tech mb-3">+91 86109 03892</div>
+            <p class="text-xs text-on-surface-variant">Instant technician phone dispatch for urgent mobile screen and hardware breakdowns across Trichy.</p>
+          </div>
+
+          <a href="tel:8610903892" class="mt-6 w-full py-3.5 bg-primary-container text-on-primary-container font-label-tech text-xs font-bold uppercase rounded hover:shadow-[0_0_20px_rgba(0,255,65,0.6)] transition-all flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-base">call</span>
+            CALL KRISHNA (8610903892)
+          </a>
+        </div>
+
+        <!-- WhatsApp Card (Direct WhatsApp to 8608103543) -->
+        <div class="hud-card p-6 rounded-xl flex flex-col justify-between group">
+          <div>
+            <div class="flex justify-between items-center mb-3">
+              <span class="font-label-status text-[10px] px-2 py-0.5 rounded bg-primary-container/10 border border-primary-container/30 text-primary-container font-bold">
+                WHATSAPP CHAT DISPATCH
+              </span>
+              <span class="material-symbols-outlined text-primary-container text-2xl">chat</span>
+            </div>
+            <div class="text-xs text-outline font-label-tech">WHATSAPP DESK</div>
+            <h4 class="text-2xl font-bold text-on-surface mb-1">KRISHNA</h4>
+            <div class="text-lg font-bold text-primary-container font-label-tech mb-3">+91 86081 03543</div>
+            <p class="text-xs text-on-surface-variant">Send your device photos, location pin, or model details for an instant quote and doorstep slot.</p>
+          </div>
+
+          <a href="https://wa.me/918608103543?text=Hi%20Krishna,%20I%20need%20doorstep%20display%20replacement%20service" target="_blank" class="mt-6 w-full py-3.5 bg-surface-variant border border-primary-container/50 text-primary-container hover:bg-primary-container hover:text-on-primary-container font-label-tech text-xs font-bold uppercase rounded hover:shadow-[0_0_20px_rgba(0,255,65,0.6)] transition-all flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-base">chat</span>
+            WHATSAPP CHAT (8608103543)
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Quick Doorstep Booking Form -->
+      <div class="hud-card p-6 md:p-8 rounded-xl">
+        <div class="border-b border-outline-variant/30 pb-3 mb-5 flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary-container">edit_document</span>
+          <h3 class="text-base font-bold font-label-tech text-primary-container uppercase">
+            QUICK DOORSTEP SERVICE REQUEST FORM
+          </h3>
+        </div>
+
+        <form onsubmit="handleQuickContactBooking(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-label-tech">
+          <div>
+            <label class="block text-outline mb-1">Customer Name *</label>
+            <input id="contact-name" type="text" required placeholder="e.g. S. Vignesh" class="terminal-input w-full p-2.5 rounded"/>
+          </div>
+
+          <div>
+            <label class="block text-outline mb-1">Phone Number *</label>
+            <input id="contact-phone" type="tel" required placeholder="+91 98421 XXXXX" class="terminal-input w-full p-2.5 rounded"/>
+          </div>
+
+          <div>
+            <label class="block text-outline mb-1">Phone Brand & Model *</label>
+            <input id="contact-device" type="text" required placeholder="e.g. iPhone 14, Samsung S23, OnePlus 11" class="terminal-input w-full p-2.5 rounded"/>
+          </div>
+
+          <div>
+            <label class="block text-outline mb-1">Fault Type *</label>
+            <select id="contact-fault" class="terminal-input w-full p-2.5 rounded">
+              <option value="Display Broken / Replacement">Display Broken / Touch Replacement</option>
+              <option value="Battery Health Low / Drain">Battery Health Low / Drain</option>
+              <option value="Charging Port Issue">Charging Port Issue</option>
+              <option value="Speaker / Audio Problem">Speaker / Audio Problem</option>
+              <option value="General Diagnostics">General Diagnostics</option>
+            </select>
+          </div>
+
+          <div class="md:col-span-2">
+            <label class="block text-outline mb-1">Doorstep Location in Trichy (Street / Area / Landmark) *</label>
+            <input id="contact-loc" type="text" required placeholder="e.g. Thillai Nagar 10th Cross, Cantonment, Srirangam" class="terminal-input w-full p-2.5 rounded"/>
+          </div>
+
+          <div class="md:col-span-2 mt-2">
+            <button type="submit" class="w-full py-4 bg-primary-container text-on-primary-container font-label-tech text-xs font-bold uppercase rounded hover:shadow-[0_0_20px_rgba(0,255,65,0.6)] transition-all flex items-center justify-center gap-2">
+              <span class="material-symbols-outlined text-base">send</span>
+              SUBMIT SERVICE REQUEST TO KRISHNA
+            </button>
+          </div>
+        </form>
+      </div>
+
+    </section>
+
+    <!-- ================================================== -->
+    <!-- 5. OPS CONTROL CENTER (Admin View & Sys Logs)      -->
+    <!-- ================================================== -->
+    <section id="view-control" class="hidden flex flex-col gap-8">
+      
+      <!-- Ops Header -->
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 border-b border-outline-variant/30 pb-4">
+        <div>
+          <div class="font-label-tech text-xs text-primary-container mb-1 flex items-center gap-2">
+            <span class="w-2 h-2 bg-primary-container rounded-full status-pulse"></span>
+            SYS_CMD // CORE_OPS_CONTROL_CENTER
+          </div>
+          <h2 class="text-2xl md:text-4xl font-bold uppercase">Command & Dispatch Center</h2>
+        </div>
+
+        <button onclick="renderAdminDashboard(); showToast('Telemetry refreshed from Trichy Cantonment Hub!');" class="px-4 py-2 border border-primary-container text-primary-container font-label-tech text-xs hover:bg-primary-container/10 transition-colors uppercase flex items-center gap-2 font-bold">
+          <span class="material-symbols-outlined text-sm">refresh</span>
+          Sync Telemetry
+        </button>
+      </div>
+
+      <!-- Stat Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="hud-card p-5 rounded-lg flex flex-col justify-between min-h-[130px]">
+          <div class="font-label-tech text-[10px] text-outline">ID_01 // TOTAL_BOOKINGS</div>
+          <div>
+            <div id="stat-bookings-count" class="text-3xl font-bold text-on-surface mb-1 font-label-tech">1,492</div>
+            <div class="font-label-tech text-[11px] text-primary-container flex items-center gap-1">
+              <span class="material-symbols-outlined text-xs">arrow_upward</span> +12.4% vs last cycle
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-card p-5 rounded-lg flex flex-col justify-between min-h-[130px]">
+          <div class="font-label-tech text-[10px] text-outline">ID_02 // REVENUE_STREAM</div>
+          <div>
+            <div id="stat-revenue-sum" class="text-3xl font-bold text-on-surface mb-1 font-label-tech">₹42,800</div>
+            <div class="font-label-tech text-[11px] text-primary-container flex items-center gap-1">
+              <span class="material-symbols-outlined text-xs">arrow_upward</span> +8.1% vs last cycle
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-card p-5 rounded-lg flex flex-col justify-between min-h-[130px]">
+          <div class="font-label-tech text-[10px] text-outline">ID_03 // ACTIVE_TECHNICIANS</div>
+          <div>
+            <div id="stat-techs-active" class="text-3xl font-bold text-on-surface mb-1 font-label-tech">4/5 Units</div>
+            <div class="font-label-tech text-[11px] text-primary-container flex items-center gap-1">
+              <span class="material-symbols-outlined text-xs">verified</span> Krishna & vans active on grid
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Booking Monitor Table -->
+      <div class="hud-card rounded-lg flex flex-col">
+        <div class="p-5 border-b border-outline-variant/30 flex flex-wrap justify-between items-center gap-3">
+          <div class="font-label-tech text-xs text-primary-container font-bold">
+            SYS_LOG // BOOKING_MONITOR_STREAM
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button onclick="filterAdmin('ALL')" class="px-2.5 py-1 bg-surface-variant text-[10px] rounded font-label-tech font-bold">ALL</button>
+            <button onclick="filterAdmin('PENDING')" class="px-2.5 py-1 bg-surface-container border border-outline-variant/30 text-[10px] rounded font-label-tech text-tertiary-fixed">PENDING</button>
+            <button onclick="filterAdmin('IN-PROGRESS')" class="px-2.5 py-1 bg-surface-container border border-outline-variant/30 text-[10px] rounded font-label-tech text-secondary-fixed">IN-PROGRESS</button>
+            <button onclick="filterAdmin('COMPLETED')" class="px-2.5 py-1 bg-surface-container border border-outline-variant/30 text-[10px] rounded font-label-tech text-primary-container">COMPLETED</button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline-variant/30 text-outline font-label-tech text-[11px] uppercase">
+                <th class="p-3 pl-6 font-medium">Req_ID</th>
+                <th class="p-3 font-medium">Client</th>
+                <th class="p-3 font-medium">Device & Service</th>
+                <th class="p-3 font-medium">Assigned Tech</th>
+                <th class="p-3 font-medium">Status</th>
+                <th class="p-3 pr-6 font-medium text-right">Amount</th>
+              </tr>
+            </thead>
+            <tbody id="admin-table-body" class="font-label-tech text-xs text-on-surface-variant">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Diagnostic Chart Component -->
+      <div class="hud-card p-6 rounded-lg min-h-[240px] flex flex-col">
+        <div class="font-label-tech text-xs text-primary-container mb-3 flex justify-between items-center">
+          <span>SYS_DIAG // PERFORMANCE_METRICS_24H</span>
+          <span class="text-[10px] text-outline">TRICHY DISPATCH CYCLE</span>
+        </div>
+
+        <div class="flex-grow relative h-36 flex items-end">
+          <svg class="absolute inset-0 w-full h-full" preserveaspectratio="none" viewbox="0 0 100 100">
+            <path d="M 0 80 Q 10 70 20 75 T 40 50 T 60 45 T 80 20 T 100 10" fill="none" stroke="rgba(0, 255, 65, 0.85)" stroke-width="2" style="filter: drop-shadow(0 0 8px rgba(0, 255, 65, 0.6));"></path>
+            <path d="M 0 100 L 0 80 Q 10 70 20 75 T 40 50 T 60 45 T 80 20 T 100 10 L 100 100 Z" fill="url(#line-glow)" opacity="0.25"></path>
+            <defs>
+              <lineargradient id="line-glow" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0%" stop-color="#00ff41"></stop>
+                <stop offset="100%" stop-color="transparent"></stop>
+              </lineargradient>
+            </defs>
+            <line stroke="rgba(132, 148, 149, 0.15)" stroke-dasharray="1 2" stroke-width="0.5" x1="0" x2="100" y1="25" y2="25"></line>
+            <line stroke="rgba(132, 148, 149, 0.15)" stroke-dasharray="1 2" stroke-width="0.5" x1="0" x2="100" y1="50" y2="50"></line>
+            <line stroke="rgba(132, 148, 149, 0.15)" stroke-dasharray="1 2" stroke-width="0.5" x1="0" x2="100" y1="75" y2="75"></line>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================== -->
+    <!-- 6. ALERTS & OFFERS VIEW                            -->
+    <!-- ================================================== -->
+    <section id="view-alerts" class="hidden flex flex-col gap-8">
+      
+      <!-- Header -->
+      <div class="border-b border-outline-variant/30 pb-4 flex justify-between items-end">
+        <div>
+          <h2 class="text-2xl md:text-4xl font-bold text-alert-crimson uppercase drop-shadow-[0_0_10px_rgba(255,0,60,0.3)]">
+            ALERTS_&_NOTIFICATIONS
+          </h2>
+          <p class="font-label-tech text-xs text-on-surface-variant mt-1">SYSTEM.LOG // STATUS: NOMINAL</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Critical Offer Card (20% Off OLED) -->
+        <div class="lg:col-span-5 relative group cursor-pointer glitch-hover">
+          <div class="hud-card hud-card-crimson p-6 rounded-lg flex flex-col justify-between min-h-[380px]">
+            <div>
+              <div class="flex justify-between items-start mb-4">
+                <div class="flex items-center gap-2">
+                  <div class="w-3 h-3 rounded-full bg-alert-crimson status-pulse"></div>
+                  <span class="font-label-tech text-xs text-alert-crimson font-bold">CRITICAL OFFER</span>
+                </div>
+                <span class="material-symbols-outlined text-alert-crimson text-3xl">warning</span>
+              </div>
+
+              <h3 class="text-xl md:text-2xl font-bold text-alert-crimson mb-3 uppercase">
+                20% OFF OLED DISPLAY REPLACEMENTS
+              </h3>
+
+              <p class="text-on-surface-variant text-sm mb-4 leading-relaxed">
+                &gt; PREMIUM HARDWARE PROTOCOL UNLOCKED.<br/>
+                &gt; 20% RESOURCE REDUCTION ON ALL OEM & PREMIUM OLED SCREEN REPLACEMENTS IN TRICHY.
+              </p>
+
+              <div class="flex items-center gap-2 text-alert-crimson font-label-status text-xs bg-alert-crimson/10 p-2.5 rounded border border-alert-crimson/30">
+                <span class="material-symbols-outlined text-sm">schedule</span>
+                <span id="critical-offer-timer">TIME_REMAINING: 04:22:19</span>
+              </div>
+            </div>
+
+            <button onclick="claim20PercentOledOffer()" class="mt-6 w-full bg-alert-crimson/20 border border-alert-crimson text-alert-crimson py-3 font-label-tech text-xs font-bold hover:bg-alert-crimson hover:text-white transition-all uppercase flex items-center justify-center gap-2">
+              CLAIM 20% DISCOUNT (USE "RVK20OLED") <span class="material-symbols-outlined text-sm">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Activity Feed -->
+        <div class="lg:col-span-7 flex flex-col gap-4">
+          <div class="flex justify-between items-center mb-1">
+            <h3 class="font-label-tech text-xs text-on-surface-variant font-bold">ACTIVITY_STREAM</h3>
+            <span id="unread-notifs-count" class="font-label-status text-[10px] text-primary-container px-2 py-1 border border-primary-container/30 bg-primary-container/10 rounded">
+              UNREAD: 2
+            </span>
+          </div>
+
+          <div id="notifs-container" class="flex flex-col gap-3">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================================================== -->
+  <!-- MODAL: DOORSTEP BOOKING TICKET CONFIRMATION          -->
+  <!-- ==================================================== -->
+  <div id="booking-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="hud-card p-6 md:p-8 rounded-xl max-w-lg w-full border-primary-container shadow-[0_0_30px_rgba(0,255,65,0.3)]">
+      <div class="flex items-center gap-3 text-primary-container mb-4">
+        <span class="material-symbols-outlined text-3xl">task_alt</span>
+        <div>
+          <h3 class="text-xl font-bold uppercase font-label-tech">TICKET_DISPATCHED</h3>
+          <div class="text-[10px] text-outline font-label-status">ASSIGNED TO KRISHNA // TRICHY CANTONMENT</div>
+        </div>
+      </div>
+
+      <div class="p-4 rounded bg-surface-container border border-outline-variant/30 flex flex-col gap-2 text-xs font-label-tech mb-5">
+        <div class="flex justify-between">
+          <span class="text-outline">Ticket ID:</span>
+          <span id="modal-id" class="font-bold text-primary-container">#RX-8826</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-outline">Client:</span>
+          <span id="modal-client" class="text-on-surface">Neo Anderson</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-outline">Device:</span>
+          <span id="modal-device" class="text-on-surface">iPhone 15 Pro</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-outline">Service:</span>
+          <span id="modal-service" class="text-primary-container">OEM 120Hz OLED</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-outline">Location:</span>
+          <span id="modal-location" class="text-on-surface">Thillai Nagar, Trichy</span>
+        </div>
+        <div class="border-t border-outline-variant/30 pt-2 flex justify-between">
+          <span class="text-outline">Total Payable:</span>
+          <span id="modal-amount" class="text-lg font-bold text-primary-container">₹14,999</span>
+        </div>
+      </div>
+
+      <button onclick="closeBookingModal()" class="w-full py-3 bg-primary-container text-on-primary-container font-label-tech font-bold text-xs uppercase rounded hover:shadow-[0_0_15px_rgba(0,255,65,0.6)] transition-all">
+        VIEW IN OPS CONTROL CENTER &gt;&gt;
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================================================== -->
+  <!-- TOAST NOTIFIER                                       -->
+  <!-- ==================================================== -->
+  <div id="toast" class="fixed bottom-24 md:bottom-8 right-4 md:right-8 z-50 transform translate-y-24 opacity-0 transition-all duration-300">
+    <div class="hud-card px-4 py-3 rounded-lg border-primary-container shadow-[0_0_15px_rgba(0,255,65,0.4)] flex items-center gap-3">
+      <span class="w-2 h-2 rounded-full bg-primary-container status-pulse"></span>
+      <span id="toast-msg" class="font-label-tech text-xs text-primary-container font-bold">SYSTEM ALERT</span>
+    </div>
+  </div>
+
+  <!-- ==================================================== -->
+  <!-- 5. BOTTOM NAV BAR (MOBILE ONLY - 5 TABS)             -->
+  <!-- ==================================================== -->
+  <nav class="lg:hidden fixed bottom-0 w-full z-40 bg-surface-container/90 backdrop-blur-lg rounded-t-xl border-t border-primary-container/20 shadow-[0_-4px_20px_rgba(0,255,65,0.15)] flex justify-around items-center h-18 pb-safe px-1">
+    <button data-tab="home" class="mobile-nav-btn mobile-tab-active flex flex-col items-center justify-center text-primary-container transition-all py-2 flex-1">
+      <span class="material-symbols-outlined text-lg">home</span>
+      <span class="font-label-tech text-[8px] mt-0.5 tracking-wider">HOME</span>
+    </button>
+
+    <button data-tab="products" class="mobile-nav-btn flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-primary-container transition-all py-2 flex-1">
+      <span class="material-symbols-outlined text-lg">shopping_bag</span>
+      <span class="font-label-tech text-[8px] mt-0.5 tracking-wider">STORE</span>
+    </button>
+
+    <button data-tab="contact" class="mobile-nav-btn flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-primary-container transition-all py-2 flex-1">
+      <span class="material-symbols-outlined text-lg">support_agent</span>
+      <span class="font-label-tech text-[8px] mt-0.5 tracking-wider">CONTACT</span>
+    </button>
+
+    <button data-tab="control" class="mobile-nav-btn flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-primary-container transition-all py-2 flex-1">
+      <span class="material-symbols-outlined text-lg">settings_input_component</span>
+      <span class="font-label-tech text-[8px] mt-0.5 tracking-wider">OPS</span>
+    </button>
+
+    <button data-tab="alerts" class="mobile-nav-btn flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-primary-container transition-all py-2 flex-1 relative">
+      <span class="material-symbols-outlined text-lg">notifications_active</span>
+      <span class="alert-dot absolute top-1.5 right-4 w-2 h-2 bg-alert-crimson rounded-full status-pulse"></span>
+      <span class="font-label-tech text-[8px] mt-0.5 tracking-wider">ALERTS</span>
+    </button>
+  </nav>
+
+  <!-- Application Logic Scripts -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
